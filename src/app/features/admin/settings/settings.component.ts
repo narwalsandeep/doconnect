@@ -5,6 +5,7 @@ import { ToastService } from '../../../core/services/toast.service';
 import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/theme-toggle.component';
 import { SwitchComponent } from '../../../shared/components/switch/switch.component';
 import { SelectComponent, SelectOption } from '../../../shared/components/select/select.component';
+import { SAMPLE_CONTACT } from '../../../core/config/sample-data.config';
 import { MfaSettingsPanelComponent } from '../../../shared/components/security/mfa-settings-panel/mfa-settings-panel.component';
 
 @Component({
@@ -176,7 +177,7 @@ export class SettingsComponent {
 
   readonly platformForm = this.fb.group({
     platformName: ['Doconnect', Validators.required],
-    supportEmail: ['support@doconnect.com', [Validators.required, Validators.email]],
+    supportEmail: [SAMPLE_CONTACT.supportEmail, [Validators.required, Validators.email]],
     defaultCurrency: ['GBP', Validators.required],
     commissionPercent: [15, [Validators.required, Validators.min(0), Validators.max(50)]],
     slotDuration: [30, [Validators.required, Validators.min(15)]],

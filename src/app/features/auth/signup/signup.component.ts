@@ -39,7 +39,7 @@ import { SwitchComponent } from '../../../shared/components/switch/switch.compon
         </div>
         <div>
           <label class="ui-label">Mobile</label>
-          <input class="ui-input" formControlName="mobile" placeholder="+44 7700 900000" />
+          <input class="ui-input" formControlName="mobile" placeholder="+1 (555) 010-1000" />
         </div>
         <div>
           <label class="ui-label">Password</label>

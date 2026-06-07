@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
 import { MockDataService } from '../../../core/services/mock-data.service';
+import { SAMPLE_BANK } from '../../../core/config/sample-data.config';
 import { ToastService } from '../../../core/services/toast.service';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { TabsComponent } from '../../../shared/components/tabs/tabs.component';
@@ -205,15 +206,7 @@ export class PracticeComponent implements OnInit {
   feeForm = { currency: 'GBP', firstVisitFee: 0, followUpFee: 0 };
   published = { currency: 'GBP', firstVisitFee: 0, followUpFee: 0 };
 
-  bankForm = {
-    accountHolder: 'Dr Sarah Mitchell',
-    bankName: 'Barclays Bank PLC',
-    sortCode: '20-00-00',
-    accountNumber: '****5678',
-    iban: 'GB29 BARC 2000 0056 7890 12',
-    swift: 'BARCGB22',
-    currency: 'GBP',
-  };
+  bankForm = { ...SAMPLE_BANK, currency: 'GBP' };
 
   documents: ExperienceDocument[] = [];
 
@@ -293,14 +286,6 @@ export class PracticeComponent implements OnInit {
   }
 
   resetBank(): void {
-    this.bankForm = {
-      accountHolder: 'Dr Sarah Mitchell',
-      bankName: 'Barclays Bank PLC',
-      sortCode: '20-00-00',
-      accountNumber: '****5678',
-      iban: 'GB29 BARC 2000 0056 7890 12',
-      swift: 'BARCGB22',
-      currency: 'GBP',
-    };
+    this.bankForm = { ...SAMPLE_BANK, currency: 'GBP' };
   }
 }

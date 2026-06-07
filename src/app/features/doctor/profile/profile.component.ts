@@ -2,6 +2,7 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
 import { MockDataService } from '../../../core/services/mock-data.service';
+import { SAMPLE_CLINIC_ADDRESS } from '../../../core/config/sample-data.config';
 import { ToastService } from '../../../core/services/toast.service';
 import { TabsComponent } from '../../../shared/components/tabs/tabs.component';
 import { SwitchComponent } from '../../../shared/components/switch/switch.component';
@@ -191,8 +192,8 @@ export class ProfileComponent implements OnInit {
         bio: this.doctor.bio,
         country: this.doctor.country,
         city: this.doctor.city,
-        address: 'Royal Marsden Hospital, Fulham Road',
-        postcode: 'SW3 6JJ',
+        address: SAMPLE_CLINIC_ADDRESS.line,
+        postcode: SAMPLE_CLINIC_ADDRESS.postcode,
         timezone: this.doctor.timezone,
         searchVisible: this.doctor.searchVisible,
       };

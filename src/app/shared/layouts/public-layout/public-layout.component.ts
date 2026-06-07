@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { PUBLIC_NAV } from '../../../core/config/nav.config';
 import { AuthService } from '../../../core/services/auth.service';
+import { SAMPLE_CONTACT } from '../../../core/config/sample-data.config';
 import { IconComponent } from '../../components/icon/icon.component';
 import { ThemeToggleComponent } from '../../components/theme-toggle/theme-toggle.component';
 
@@ -92,9 +93,9 @@ import { ThemeToggleComponent } from '../../components/theme-toggle/theme-toggle
           <div class="lg:col-span-4">
             <p class="text-xs font-semibold uppercase tracking-wide text-content-muted">Contact</p>
             <ul class="mt-5 space-y-3 text-sm text-content-secondary">
-              <li class="flex items-center gap-2"><app-icon name="mail" [size]="16" className="ui-icon-accent" /> info&#64;doconnect.com</li>
-              <li class="flex items-center gap-2"><app-icon name="phone" [size]="16" className="ui-icon-accent" /> +44 20 7946 0958</li>
-              <li class="flex items-center gap-2"><app-icon name="map-pin" [size]="16" className="ui-icon-accent" /> London, United Kingdom</li>
+              <li class="flex items-center gap-2"><app-icon name="mail" [size]="16" className="ui-icon-accent" /> {{ contact.email }}</li>
+              <li class="flex items-center gap-2"><app-icon name="phone" [size]="16" className="ui-icon-accent" /> {{ contact.phone }}</li>
+              <li class="flex items-center gap-2"><app-icon name="map-pin" [size]="16" className="ui-icon-accent" /> {{ contact.addressShort }}</li>
             </ul>
           </div>
         </div>
@@ -108,6 +109,7 @@ import { ThemeToggleComponent } from '../../components/theme-toggle/theme-toggle
 export class PublicLayoutComponent {
   readonly nav = PUBLIC_NAV;
   readonly auth = inject(AuthService);
+  readonly contact = SAMPLE_CONTACT;
 
   /** Stable references — do not inline `{ exact: ... }` in the template (causes RouterLinkActive CD loops). */
   private readonly exactActiveOptions = { exact: true };

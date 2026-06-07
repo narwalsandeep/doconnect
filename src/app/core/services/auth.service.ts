@@ -1,5 +1,6 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { SAMPLE_PHONE } from '../config/sample-data.config';
 import { User, UserRole } from '../models';
 import { MfaSettingsService } from './mfa-settings.service';
 
@@ -140,7 +141,7 @@ export class AuthService {
     const base = {
       id: roleIds[role],
       email,
-      mobile: '+44 7700 900123',
+      mobile: SAMPLE_PHONE.uk,
       isVerified: true,
       isActive: true,
       createdAt: '2025-11-01',

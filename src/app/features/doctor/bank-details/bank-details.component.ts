@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { SAMPLE_BANK } from '../../../core/config/sample-data.config';
 import { FormsModule } from '@angular/forms';
 import { ToastService } from '../../../core/services/toast.service';
 import { SelectComponent, SelectOption } from '../../../shared/components/select/select.component';
@@ -72,29 +72,13 @@ export class BankDetailsComponent {
     { value: 'INR', label: 'INR — Indian Rupee' },
   ];
 
-  form = {
-    accountHolder: 'Dr Sarah Mitchell',
-    bankName: 'Barclays Bank PLC',
-    sortCode: '20-00-00',
-    accountNumber: '****5678',
-    iban: 'GB29 BARC 2000 0056 7890 12',
-    swift: 'BARCGB22',
-    currency: 'GBP',
-  };
+  form = { ...SAMPLE_BANK, currency: 'GBP' };
 
   save(): void {
     this.toast.success('Bank details saved. Changes will apply to the next payout cycle.');
   }
 
   reset(): void {
-    this.form = {
-      accountHolder: 'Dr Sarah Mitchell',
-      bankName: 'Barclays Bank PLC',
-      sortCode: '20-00-00',
-      accountNumber: '****5678',
-      iban: 'GB29 BARC 2000 0056 7890 12',
-      swift: 'BARCGB22',
-      currency: 'GBP',
-    };
+    this.form = { ...SAMPLE_BANK, currency: 'GBP' };
   }
 }

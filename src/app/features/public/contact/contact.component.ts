@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ToastService } from '../../../core/services/toast.service';
 import { SelectComponent, SelectOption } from '../../../shared/components/select/select.component';
 import { PublicHeroComponent } from '../../../shared/components/public/public-hero/public-hero.component';
+import { SAMPLE_CONTACT } from '../../../core/config/sample-data.config';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 @Component({
@@ -123,10 +124,10 @@ export class ContactComponent {
   ];
 
   readonly channels = [
-    { icon: 'mail', label: 'Email', value: 'info@doconnect.com', note: 'General enquiries & support' },
-    { icon: 'phone', label: 'Phone', value: '+44 20 7946 0958', note: 'Mon–Fri, 9am–6pm GMT' },
-    { icon: 'map-pin', label: 'Office', value: 'London, United Kingdom', note: 'By appointment only' },
-    { icon: 'building-2', label: 'Partnerships', value: 'partners@doconnect.com', note: 'Hospitals & clinic integrations' },
+    { icon: 'mail', label: 'Email', value: SAMPLE_CONTACT.email, note: 'General enquiries & support' },
+    { icon: 'phone', label: 'Phone', value: SAMPLE_CONTACT.phone, note: SAMPLE_CONTACT.phoneHours },
+    { icon: 'map-pin', label: 'Office', value: SAMPLE_CONTACT.address, note: 'Sample address for demo only' },
+    { icon: 'building-2', label: 'Partnerships', value: SAMPLE_CONTACT.partnershipsEmail, note: 'Hospitals & clinic integrations' },
   ];
 
   readonly subjectOptions: SelectOption[] = [

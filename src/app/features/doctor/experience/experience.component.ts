@@ -119,10 +119,10 @@ export class ExperienceComponent implements OnInit {
     this.form = {
       experience: doctor?.experience ?? '',
       qualification: 'MBBS, MRCP, FRCP',
-      medicalSchool: 'University of Cambridge',
+      medicalSchool: 'Sample University Medical School',
       graduationYear: 2006,
-      fellowship: 'Medical Oncology Fellowship — Royal Marsden',
-      institution: 'Royal Marsden NHS Foundation Trust',
+      fellowship: 'Medical Oncology Fellowship — Sample Oncology Centre',
+      institution: 'Sample NHS Foundation Trust',
       memberships: 'ESMO, ASCO, Royal College of Physicians',
     };
     this.documents = [

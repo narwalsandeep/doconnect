@@ -1,3 +1,4 @@
+import { SAMPLE_PHONE } from '../app/core/config/sample-data.config';
 import { Booking, Doctor, Patient } from '../app/core/models';
 
 export function createDoctor(overrides: Partial<Doctor> = {}): Doctor {
@@ -6,7 +7,7 @@ export function createDoctor(overrides: Partial<Doctor> = {}): Doctor {
     firstName: 'Sarah',
     lastName: 'Mitchell',
     email: 'doctor@demo.com',
-    mobile: '+44 7700 900123',
+    mobile: SAMPLE_PHONE.uk,
     role: 'doctor',
     country: 'United Kingdom',
     city: 'London',
@@ -14,7 +15,7 @@ export function createDoctor(overrides: Partial<Doctor> = {}): Doctor {
     isActive: true,
     createdAt: '2025-11-01',
     speciality: 'General Practice',
-    registrationNo: 'GMC-12345',
+    registrationNo: 'GMC-0000001',
     rating: 4.8,
     reviewCount: 42,
     firstVisitFee: 80,
@@ -35,7 +36,7 @@ export function createPatient(overrides: Partial<Patient> = {}): Patient {
     firstName: 'Emma',
     lastName: 'Thompson',
     email: 'patient@demo.com',
-    mobile: '+44 7700 900456',
+    mobile: '+44 7700 900001',
     role: 'patient',
     country: 'United Kingdom',
     city: 'Manchester',
@@ -44,8 +45,8 @@ export function createPatient(overrides: Partial<Patient> = {}): Patient {
     createdAt: '2025-11-01',
     dob: '1990-05-15',
     gender: 'female',
-    address: '1 High Street',
-    postcode: 'M1 1AA',
+    address: '123 Sample Street',
+    postcode: 'DM1 1AA',
     ...overrides,
   };
 }
