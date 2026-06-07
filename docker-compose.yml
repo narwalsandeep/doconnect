@@ -1,0 +1,16 @@
+services:
+  doconnect-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: doconnect-ui:latest
+    container_name: doconnect-ui
+    ports:
+      - "4200:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

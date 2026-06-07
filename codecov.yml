@@ -1,0 +1,20 @@
+coverage:
+  status:
+    project:
+      default:
+        target: 55%
+        threshold: 2%
+    patch:
+      default:
+        target: 50%
+
+comment:
+  layout: 'reach,diff,flags,files'
+  behavior: default
+  require_changes: false
+
+ignore:
+  - 'src/main.ts'
+  - 'src/environments/**'
+  - 'src/**/*.spec.ts'
+  - 'src/testing/**'
